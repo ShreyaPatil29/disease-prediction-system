@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        .box {
+            max-height: 350px;
+            overflow-y: scroll;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        .symptom {
+            display: block;
+            margin: 6px 0;
+            padding: 5px;
+        }
+
+        .symptom:hover {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            margin-top: 15px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+            border-left: 6px solid #ff512f;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .result h3 {
+            margin: 10px 0;
+            color: #2c3e50;
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 14px;
+            color: black;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+
+    <script>
+        function searchSymptoms() {
+            let input = document.getElementById("search").value.toLowerCase();
+            let items = document.getElementsByClassName("symptom");
+
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].innerText.toLowerCase();
+                items[i].style.display = text.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🩺 Disease Prediction System</h2>
+
+<input type="text" id="search" onkeyup="searchSymptoms()" placeholder="🔍 Search symptoms...">
+
+<form action="/predict" method="post">
+
+    <div class="box">
+        {% for col in columns %}
+            <label class="symptom">
+                <input type="checkbox" name="{{ col }}"> {{ col }}
+            </label>
+        {% endfor %}
+    </div>
+
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction_text %}
+<div class="result">
+    <h3>🧾 Disease: {{ prediction_text }}</h3>
+    <h3>💊 Medicine: {{ medicine }}</h3>
+    <h3>🛡️ Precautions: {{ precautions }}</h3>
+</div>
+{% endif %}
+
+<div class="footer">
+⚠️ This system is for educational purposes only. Consult a doctor for proper medical advice.
+</div>
+
+</div>
+
+</body>
+</html>
